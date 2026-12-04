@@ -1,0 +1,90 @@
+LAB 06 – K-MEANS CLUSTERING
+===========================
+
+AIM
+To implement the K-Means clustering algorithm and visualize the clustering results using Matplotlib and Seaborn.
+
+1. INTRODUCTION
+Clustering is an unsupervised machine learning technique used to group similar data points. It does not require predefined class labels. K-Means divides data into K groups (clusters), with each group represented by its centroid.
+
+2. IMPORTANT DEFINITIONS
+
+• Clustering: Grouping similar data points together.
+• Unsupervised learning: Learning patterns from data without predefined target labels.
+• Cluster: A group of similar data points.
+• Centroid: The centre or mean position of the points in a cluster.
+• K: The number of clusters selected by the user.
+• Inertia: Sum of squared distances of each point from its assigned cluster centre.
+• Elbow method: A technique that plots inertia for different K values to help select a suitable number of clusters.
+
+3. DATA USED
+The program creates a reproducible synthetic dataset using scikit-learn's make_blobs() function. It generates 300 records with two numerical features and four natural groups. Therefore, no external CSV file is required.
+
+| Attribute | Meaning |
+|-----------|---------|
+| Feature1 | First numerical coordinate of a data point |
+| Feature2 | Second numerical coordinate of a data point |
+| Cluster | Cluster number assigned by K-Means |
+
+4. WORKING OF K-MEANS
+1. Select the number of clusters K.
+2. Initialize K centroids.
+3. Calculate the distance from each point to each centroid.
+4. Assign each point to its nearest centroid.
+5. Recalculate each centroid as the mean of its assigned points.
+6. Repeat assignment and centroid calculation until the clusters stop changing significantly.
+
+5. DISTANCE FORMULA
+Euclidean distance between two points:
+d = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+
+Centroid of a cluster is the mean of the coordinates of all points assigned to it.
+
+6. PROCEDURE / PROGRAM FLOW
+
+| Step | Operation | Purpose |
+|------|-----------|---------|
+| 1 | Import libraries | Load data and plotting tools |
+| 2 | make_blobs() | Generate sample data |
+| 3 | StandardScaler | Put features on a comparable scale |
+| 4 | KMeans(n_clusters=4) | Create four clusters |
+| 5 | fit() | Train the clustering model |
+| 6 | labels_ | Obtain cluster assignments |
+| 7 | scatterplot() | Visualize clusters |
+| 8 | inertia_ | Measure within-cluster variation |
+| 9 | Elbow method | Compare inertia for K from 1 to 9 |
+
+7. WHY SCALING?
+Features with larger numerical ranges can dominate distance calculations. StandardScaler gives features comparable scales before clustering.
+
+8. ELBOW METHOD
+As K increases, inertia generally decreases. The suitable K is often near the point where the decrease starts slowing down, forming an elbow. It is a guide, not an absolute rule.
+
+9. LIBRARIES USED
+
+| Library / Function | Use |
+|--------------------|-----|
+| NumPy | Numerical operations |
+| Pandas | Tabular data handling |
+| Matplotlib | Plotting graphs |
+| Seaborn | Statistical visualization |
+| make_blobs() | Generates grouped sample points |
+| StandardScaler | Standardizes features |
+| KMeans | Performs clustering |
+
+10. EXPECTED RESULT
+The program displays sample records, cluster labels, cluster centres, two scatter plots, inertia and an Elbow graph.
+
+11. APPLICATIONS
+Customer segmentation, image segmentation, document grouping, pattern recognition and market analysis.
+
+12. VIVA QUICK REVISION
+Q: Is K-Means supervised or unsupervised? A: Unsupervised.
+Q: What does K represent? A: Number of clusters.
+Q: What is a centroid? A: Centre/mean of a cluster.
+Q: Why scale data? A: To prevent large-range features dominating distance.
+Q: What is inertia? A: Sum of squared distances from points to their assigned centroids.
+Q: Which method helps choose K? A: Elbow method.
+
+NOTE
+The experiment uses generated data rather than SQL or an external CSV file.

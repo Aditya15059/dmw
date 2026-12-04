@@ -11,16 +11,16 @@ from sklearn.metrics import (
     roc_curve, roc_auc_score
 )
 
-# Load the uploaded Bank dataset. Its target column is "deposit".
+# Load the uploaded bank dataset. The target column is "deposit".
 df = pd.read_csv("bank.csv")
 X = df.drop(columns=["deposit"])
 y = df["deposit"].map({"no": 0, "yes": 1})
 
-# Automatically identify numerical and categorical input columns
-num_cols = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
+# Detect numerical and categorical columns automatically
+num_cols = X.select_dtypes(include=["number"]).columns.tolist()
 cat_cols = X.select_dtypes(include=["object", "bool"]).columns.tolist()
 
-# Preprocess both types of data
+# Handle missing values, scale numbers, and encode categories
 numeric_process = make_pipeline(
     SimpleImputer(strategy="median"),
     StandardScaler()
@@ -34,30 +34,30 @@ preprocessor = ColumnTransformer([
     ("categorical", categorical_process, cat_cols)
 ])
 
-# Build and train a Logistic Regression classifier
+# Train a Logistic Regression classification model
 model = make_pipeline(preprocessor, LogisticRegression(max_iter=2000))
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.25, random_state=42, stratify=y
 )
 model.fit(X_train, y_train)
 
-# Predict class labels and probabilities
+# Predict results and calculate evaluation measures
 y_pred = model.predict(X_test)
 y_prob = model.predict_proba(X_test)[:, 1]
-
-# Evaluate accuracy, confusion matrix, and ROC-AUC
 cm = confusion_matrix(y_test, y_pred)
+
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print("\nConfusion Matrix:\n", cm)
 print("\nROC-AUC Score:", roc_auc_score(y_test, y_prob))
 
+# Plot the confusion matrix
 ConfusionMatrixDisplay(
     confusion_matrix=cm, display_labels=["No", "Yes"]
 ).plot()
 plt.title("Bank Deposit Confusion Matrix")
 plt.show()
 
-# Draw ROC curve
+# Plot the ROC curve
 fpr, tpr, thresholds = roc_curve(y_test, y_prob)
 plt.plot(fpr, tpr, label="Logistic Regression")
 plt.plot([0, 1], [0, 1], "--", label="Random Classifier")

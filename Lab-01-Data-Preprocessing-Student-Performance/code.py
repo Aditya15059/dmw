@@ -1,37 +1,38 @@
+from pathlib import Path
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 
-# Load the uploaded full Student Performance dataset
-df = pd.read_csv("Student_Performance.csv")
+DATA_DIR = Path(__file__).resolve().parent
+input_file = DATA_DIR / "Student_Performance.csv"
+output_file = DATA_DIR / "student_performance_cleaned.csv"
+
+df = pd.read_csv(input_file)
 print("Original shape:", df.shape)
 print("\nMissing values before cleaning:\n", df.isnull().sum())
 
-# Remove duplicate records
 df = df.drop_duplicates()
 
-# Fill missing numerical values with the mean
-num_cols = df.select_dtypes(include=["number"]).columns.tolist()
+# Fill missing numerical values with the mean (student_id is an identifier).
+num_cols = df.select_dtypes(include="number").columns.tolist()
 for col in num_cols:
     if col != "student_id":
         df[col] = df[col].fillna(df[col].mean())
 
-# Fill missing categorical values with the most frequent value
-cat_cols = df.select_dtypes(include=["object"]).columns.tolist()
+# Fill missing text values with the most frequent value.
+cat_cols = df.select_dtypes(include=["object", "category"]).columns.tolist()
 for col in cat_cols:
     if df[col].isnull().any():
         df[col] = df[col].fillna(df[col].mode()[0])
 
-# Encode categorical data into numeric labels
+# Encode categorical columns and scale numerical columns.
 for col in cat_cols:
     df[col + "_Encoded"] = LabelEncoder().fit_transform(df[col].astype(str))
 
-# Normalize numerical columns, excluding the student ID
-scale_cols = [c for c in num_cols if c != "student_id"]
-scaled_cols = [c + "_Scaled" for c in scale_cols]
-df[scaled_cols] = MinMaxScaler().fit_transform(df[scale_cols])
+scale_cols = [col for col in num_cols if col != "student_id"]
+if scale_cols:
+    df[[col + "_Scaled" for col in scale_cols]] = MinMaxScaler().fit_transform(df[scale_cols])
 
 print("\nMissing values after cleaning:\n", df.isnull().sum())
 print("\nProcessed data preview:\n", df.head())
-
-df.to_csv("student_performance_cleaned.csv", index=False)
-print("\nSaved: student_performance_cleaned.csv")
+df.to_csv(output_file, index=False)
+print("\nSaved:", output_file.name)

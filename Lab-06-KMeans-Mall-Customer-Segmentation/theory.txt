@@ -1,76 +1,37 @@
-LAB 06
-NAME: Implement Clustering Using K-Means and Visualize Results Using Matplotlib/Seaborn
+EXPERIMENT 6: K-MEANS CLUSTERING - MALL CUSTOMER SEGMENTATION
 
 AIM
-To apply K-Means clustering to the Mall Customer Segmentation dataset and visualize customer groups.
-
-DATASET
-The manual specifies the Mall Customer Segmentation dataset, available on Kaggle/UCI. Mall_Customers.csv in this folder is a 30-record practice subset so the experiment can run immediately. It is not the full dataset. For the full practical dataset, replace this CSV with the complete Mall_Customers.csv while retaining the column names used in code.py.
-
-DATA COLUMNS
-+-------------------------+--------------------------------------------+
-| Column                  | Meaning                                    |
-+-------------------------+--------------------------------------------+
-| CustomerID              | Unique customer number                     |
-| Gender                  | Customer gender                            |
-| Age                     | Customer age                               |
-| Annual Income (k$)      | Annual income in thousands of dollars      |
-| Spending Score (1-100)  | Mall-assigned spending score               |
-| Cluster                 | Cluster number assigned by the algorithm  |
-+-------------------------+--------------------------------------------+
+Segment mall customers using annual income and spending score.
 
 THEORY
-Clustering is an unsupervised learning technique that groups similar records without predefined labels. K-Means divides the data into K groups. Each group is represented by its centroid, which is the mean of the points in that cluster.
+K-Means groups customers with similar attributes. Annual income and spending score are used to identify customer segments.
 
-K-MEANS ALGORITHM
-1. Choose the number of clusters K.
-2. Initialize K centroids.
-3. Calculate each data point's distance from each centroid.
-4. Assign each point to its nearest centroid.
-5. Recalculate each centroid as the mean of its assigned points.
-6. Repeat assignment and centroid updates until convergence.
+STEPS
+1. Load Mall_Customers.csv.
+2. Select Annual_Income_k and Spending_Score.
+3. Standardize both features.
+4. Set K=5 and fit K-Means.
+5. Add cluster number to the data.
+6. Visualize clusters using a scatter plot.
 
-IMPORTANT TERMS
-K: number of clusters.
-Centroid: mean location of a cluster.
-Inertia: sum of squared distances from points to their assigned centroids.
-Feature scaling: placing numeric features on comparable scales before distance calculations.
+DATASET FIELDS
+CustomerID: customer number.
+Gender: customer gender category.
+Age: customer age.
+Annual_Income_k: annual income in thousands.
+Spending_Score: spending score from 1 to 100.
+The repository includes a 30-row practice subset, not the full Kaggle/UCI dataset.
 
-PROGRAM WORKING
-1. Read Mall_Customers.csv using pandas.
-2. Select Annual Income and Spending Score.
-3. Standardize both features using StandardScaler.
-4. Apply KMeans with K = 5.
-5. Store each customer's cluster label.
-6. Plot income against spending score, using a separate series for each cluster.
-
-WHY THESE FEATURES?
-Annual Income and Spending Score are numeric features suitable for a two-dimensional customer-segmentation plot. Gender and Age are present in the CSV but are not used by this model.
-
-STEP TABLE
-+----------------------+---------------------------------------------+
-| Code operation       | Purpose                                     |
-+----------------------+---------------------------------------------+
-| read_csv()           | Loads customer records                      |
-| StandardScaler()     | Scales the selected features                 |
-| KMeans(n_clusters=5) | Creates five clusters                       |
-| fit_predict()        | Fits the model and returns cluster labels   |
-| scatter()            | Visualizes the customer groups               |
-+----------------------+---------------------------------------------+
-
-LIBRARIES
-pandas, scikit-learn (KMeans and StandardScaler), matplotlib.
-
-HOW TO RUN
-python -m pip install pandas scikit-learn matplotlib
-python code.py
-
-RESULT
-The program assigns customers to five clusters, prints their labels and displays a scatter plot of the segments.
+DEFINITIONS
+Customer segmentation: dividing customers into groups with similar behaviour.
+K-Means: unsupervised clustering algorithm.
+Cluster: group of similar observations.
+Centroid: average position of points in a cluster.
+StandardScaler: transforms features to mean 0 and standard deviation 1.
 
 VIVA
-1. What is clustering?
-2. Is K-Means supervised or unsupervised?
-3. What is a centroid?
-4. Why is scaling used?
-5. What does K represent?
+1. Why unsupervised? There is no target output label.
+2. Why use income and spending score? They describe customer purchasing patterns.
+3. What is K? Number of clusters.
+4. Why standardize? To make feature scales comparable.
+5. What is the output? A cluster label for each customer.

@@ -1,0 +1,11 @@
+StudentID,Age,Gender,Course,StudyHours,Marks
+1,20,Female,Computer,4,78
+2,21,Male,IT,3,65
+3,,Female,Computer,5,88
+4,22,Male,Mechanical,,72
+5,20,Female,IT,2,59
+6,23,,Computer,6,91
+7,21,Male,Mechanical,3,
+8,22,Female,IT,4,76
+9,20,Female,Computer,5,84
+9,20,Female,Computer,5,84

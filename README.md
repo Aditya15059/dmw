@@ -1,19 +1,8 @@
 # DMW Practical Experiments
 
-Only the experiments requested from the supplied practical manual are included: Labs 03, 04, 06 and 07.
+Contains all 8 experiments from the practical list. Each lab folder has code.py, theory.txt and a CSV dataset where applicable.
 
-| Lab | Experiment | Contents |
-|---|---|---|
-| 03 | Apriori – Milk, Bread, Butter and Eggs transactions | code.py, theory.txt, transactions.csv |
-| 04 | Apriori – Mobile accessories transactions | code.py, theory.txt, transactions.csv |
-| 06 | K-Means – Mall Customer Segmentation | code.py, theory.txt, Mall_Customers.csv |
-| 07 | Classification evaluation – Confusion Matrix and ROC Curve, Breast Cancer Wisconsin dataset | code.py, theory.txt |
+Install: python -m pip install pandas numpy matplotlib scikit-learn mlxtend
+Run: open a lab folder and execute python code.py
 
-Install dependencies:
-```bash
-python -m pip install pandas mlxtend scikit-learn matplotlib
-```
-
-Run `python code.py` from the relevant experiment folder.
-
-Lab 06 CSV is a 30-row practice subset, not the complete Kaggle/UCI dataset. Lab 07 uses scikit-learn's built-in Breast Cancer Wisconsin Diagnostic dataset, so no separate CSV is required.
+Dataset note: CSVs supplied here are compact practice samples for offline execution, not the full Kaggle/UCI datasets. Iris and Breast Cancer use scikit-learn's complete built-in datasets.

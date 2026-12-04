@@ -1,0 +1,42 @@
+EXPERIMENT 1: DATA PRE-PROCESSING USING STUDENT PERFORMANCE DATA
+
+AIM
+Clean and transform student performance data using Python.
+
+THEORY
+Raw data may contain missing values, duplicates and categorical text. Preprocessing improves data quality before analysis or machine learning.
+
+STEPS
+1. Read student_performance.csv with pandas.
+2. Remove duplicate rows using drop_duplicates().
+3. Fill missing numerical values (Age, StudyHours, Marks) with their column mean.
+4. Fill missing categorical values (Gender, Course) with their mode.
+5. Convert text categories into numeric codes using LabelEncoder.
+6. Scale numerical columns to 0-1 using MinMaxScaler.
+7. Save the result as student_performance_cleaned.csv.
+
+DATASET FIELDS
+StudentID: unique student record number.
+Age: student's age in years.
+Gender: gender category.
+Course: enrolled course/branch.
+StudyHours: hours studied.
+Marks: marks obtained.
+The included CSV is a compact practice sample, not the complete Kaggle/UCI dataset.
+
+DEFINITIONS
+Data preprocessing: preparing raw data for analysis.
+Missing value: a field with no recorded value.
+Mean: sum of values divided by count.
+Mode: most frequent value.
+Encoding: converting categories into numeric form.
+Normalization: rescaling values to a common range.
+Duplicate: repeated record.
+
+VIVA
+1. Why preprocess data? To improve data quality and model reliability.
+2. What does drop_duplicates() do? Removes repeated rows.
+3. Why use mean for numeric missing values? It is a simple central-value replacement.
+4. What is mode? The most frequent value.
+5. Why encode categories? Many ML algorithms require numeric input.
+6. What range does MinMaxScaler produce? 0 to 1 by default.

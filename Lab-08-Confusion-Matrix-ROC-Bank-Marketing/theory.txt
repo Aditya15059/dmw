@@ -1,0 +1,46 @@
+EXPERIMENT 8: CLASSIFICATION EVALUATION - BANK MARKETING
+
+AIM
+Evaluate a classifier using accuracy, confusion matrix, ROC curve and AUC.
+
+THEORY
+The task predicts whether a customer subscribes to a term deposit (yes/no). Logistic Regression is trained after preprocessing numeric and categorical columns.
+
+STEPS
+1. Read bank_marketing.csv.
+2. Separate input features from the Subscribed target.
+3. Convert yes/no target to 1/0.
+4. Impute missing values and scale/encode features.
+5. Split data into training and testing sets.
+6. Train Logistic Regression and predict labels/probabilities.
+7. Display accuracy, confusion matrix, ROC curve and AUC.
+
+DATASET FIELDS
+age: customer's age.
+job: occupation category.
+marital: marital status.
+balance: account balance.
+duration: last contact duration in seconds.
+campaign: number of contacts in this campaign.
+contact: communication channel.
+Subscribed: target; yes means subscribed, no means not subscribed.
+The CSV is a small practice sample, not the full UCI/Kaggle Bank Marketing dataset.
+
+DEFINITIONS AND FORMULAS
+Classification: predicting a discrete class label.
+Logistic Regression: classification algorithm estimating class probability.
+Confusion matrix: table of actual versus predicted classes.
+Accuracy = (TP + TN) / (TP + TN + FP + FN).
+ROC: plot of true-positive rate versus false-positive rate.
+AUC: area under ROC curve.
+One-hot encoding: represents categories using binary columns.
+Imputation: replacing missing values with estimated values.
+TPR = TP / (TP + FN); FPR = FP / (FP + TN).
+
+VIVA
+1. What is the target column? Subscribed.
+2. What does yes represent? Customer subscribed to the term deposit.
+3. Why encode target? Classifiers need numeric labels.
+4. Why one-hot encode? To convert text categories into numeric features.
+5. What does AUC near 1 mean? Strong class separation.
+6. Why use a test set? To estimate performance on unseen data.

@@ -1,11 +1,11 @@
-Transaction_ID,Items Purchased
-T1,"Milk, Bread, Butter"
-T2,"Bread, Butter"
-T3,"Milk, Bread"
-T4,"Milk, Bread, Butter, Eggs"
-T5,"Bread, Eggs"
-T6,"Milk, Butter"
-T7,"Milk, Bread, Butter"
-T8,"Bread, Butter, Eggs"
-T9,"Milk, Bread, Eggs"
-T10,"Milk, Bread, Butter"
+TID,Item1,Item2,Item3,Item4
+T1,Milk,Bread,Butter,
+T2,Bread,Butter,,
+T3,Milk,Bread,,
+T4,Milk,Bread,Butter,Eggs
+T5,Bread,Eggs,,
+T6,Milk,Butter,,
+T7,Milk,Bread,Butter,
+T8,Bread,Butter,Eggs,
+T9,Milk,Bread,Eggs,
+T10,Milk,Bread,Butter,

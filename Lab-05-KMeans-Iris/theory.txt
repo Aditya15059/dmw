@@ -1,0 +1,36 @@
+EXPERIMENT 5: K-MEANS CLUSTERING - IRIS DATASET
+
+AIM
+Group Iris flowers into clusters using K-Means and visualize them.
+
+THEORY
+K-Means is an unsupervised learning algorithm. It groups data points into K clusters based on distance from cluster centroids. Iris has measurements for three flower species.
+
+STEPS
+1. Load the complete built-in Iris dataset from scikit-learn.
+2. Select sepal length and petal length.
+3. Standardize the selected features.
+4. Create KMeans with n_clusters=3.
+5. Fit the model and obtain cluster labels.
+6. Plot points using Matplotlib.
+
+DATASET FIELDS
+Sepal length/width: sepal dimensions in cm.
+Petal length/width: petal dimensions in cm.
+Species: known flower type in the included preview CSV.
+The program uses the complete built-in 150-row Iris dataset. iris_sample.csv is a small preview only.
+
+DEFINITIONS
+Clustering: grouping similar data points.
+Unsupervised learning: learning patterns without target labels.
+Centroid: center of a cluster.
+K: number of clusters.
+Inertia: sum of squared distances from points to nearest centroid.
+Standardization: transforming features to mean 0 and standard deviation 1.
+
+VIVA
+1. Is K-Means supervised? No, unsupervised.
+2. What does K represent? Number of clusters.
+3. What is a centroid? Center of a cluster.
+4. Why scale features? To prevent large-scale features dominating distance.
+5. Which plot is used? Scatter plot.

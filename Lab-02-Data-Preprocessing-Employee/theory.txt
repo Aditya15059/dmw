@@ -1,0 +1,40 @@
+EXPERIMENT 2: DATA PRE-PROCESSING USING EMPLOYEE DATA
+
+AIM
+Clean employee data, encode categorical columns and scale numerical attributes.
+
+THEORY
+Employee data can contain missing salary/experience values, repeated rows and text categories. Preprocessing makes it suitable for analysis and machine learning.
+
+STEPS
+1. Load employee.csv.
+2. Remove duplicate rows.
+3. Fill missing numerical values with the median.
+4. Fill missing categorical values with the mode.
+5. Apply one-hot encoding to Department and Education.
+6. Scale Age, Experience and Salary using MinMaxScaler.
+7. Save employee_cleaned.csv.
+
+DATASET FIELDS
+EmployeeID: employee record identifier.
+Age: employee age.
+Department: work department.
+Experience: years of work experience.
+Education: education category.
+Salary: salary amount in dataset units.
+Attrition: whether employee left (Yes/No).
+The CSV is a compact practice sample, not the full Kaggle/UCI dataset.
+
+DEFINITIONS
+Median: middle value after sorting.
+One-hot encoding: creates separate binary columns for categories.
+Mode: most frequent value.
+Scaling: changing numeric magnitudes to a common range.
+Attrition: employees leaving an organization.
+
+VIVA
+1. Why use median? It is less affected by extreme values than mean.
+2. What is one-hot encoding? Representing categories with binary columns.
+3. What does get_dummies() do? Performs one-hot encoding in pandas.
+4. What does MinMaxScaler do? Scales values to 0-1 by default.
+5. Why remove duplicates? Repeated records can distort analysis.

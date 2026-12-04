@@ -1,0 +1,11 @@
+EmployeeID,Age,Department,Experience,Education,Salary,Attrition
+101,25,IT,2,Graduate,35000,No
+102,31,HR,7,Postgraduate,52000,No
+103,28,Sales,,Graduate,42000,Yes
+104,,IT,5,Graduate,48000,No
+105,42,Finance,15,Postgraduate,85000,No
+106,36,Sales,10,,65000,Yes
+107,29,IT,4,Graduate,,No
+108,33,HR,8,Postgraduate,59000,No
+109,45,Finance,18,Postgraduate,92000,No
+110,31,HR,7,Postgraduate,52000,No

@@ -1,0 +1,6 @@
+TransactionID,Items
+T1,Milk;Bread;Butter
+T2,Bread;Butter
+T3,Milk;Bread
+T4,Milk;Butter
+T5,Milk;Bread;Butter

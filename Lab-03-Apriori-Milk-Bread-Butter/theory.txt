@@ -1,0 +1,74 @@
+LAB 03
+NAME: Apply the Apriori Algorithm to Find Association Rules in Transaction Data
+
+AIM
+To apply the Apriori algorithm to the given transaction data and discover frequent itemsets and association rules among Milk, Bread, Butter and Eggs.
+
+DATASET (10 TRANSACTIONS)
++----------------+------------------------------+
+| Transaction ID | Items Purchased              |
++----------------+------------------------------+
+| T1             | Milk, Bread, Butter          |
+| T2             | Bread, Butter                |
+| T3             | Milk, Bread                  |
+| T4             | Milk, Bread, Butter, Eggs    |
+| T5             | Bread, Eggs                  |
+| T6             | Milk, Butter                 |
+| T7             | Milk, Bread, Butter          |
+| T8             | Bread, Butter, Eggs          |
+| T9             | Milk, Bread, Eggs             |
+| T10            | Milk, Bread, Butter          |
++----------------+------------------------------+
+
+CSV COLUMNS
+Transaction_ID: unique transaction label.
+Items Purchased: comma-separated products bought in that transaction.
+
+THEORY
+Apriori is a frequent-itemset mining algorithm used in Market Basket Analysis. It finds products that occur together in transactions. Its key principle is: if an itemset is frequent, all its non-empty subsets must also be frequent.
+
+IMPORTANT DEFINITIONS
+1. Itemset: a collection of one or more items, e.g. {Milk, Bread}.
+2. Support: proportion of transactions containing an itemset.
+   Support(X) = count of transactions containing X / total transactions.
+3. Confidence: likelihood of Y occurring when X occurs.
+   Confidence(X -> Y) = Support(X union Y) / Support(X).
+4. Lift: strength of the rule compared with independent occurrence.
+   Lift(X -> Y) = Confidence(X -> Y) / Support(Y).
+   Lift > 1 positive association; Lift = 1 independence; Lift < 1 negative association.
+5. Antecedent: left side of a rule. Consequent: right side.
+
+WORKING
+1. Read transactions.csv with pandas.
+2. Split each transaction into a list of items.
+3. TransactionEncoder converts lists into a Boolean one-hot table.
+4. Apriori finds itemsets with minimum support 0.20.
+5. association_rules generates rules with minimum confidence 0.50.
+6. Display frequent itemsets and rule measures.
+
+PROCESS TABLE
++----------------------+--------------------------------------+
+| Step                 | Explanation                          |
++----------------------+--------------------------------------+
+| Input                | 10 transactions                      |
+| Encoding             | One Boolean column per product       |
+| Frequent itemsets    | Combinations with support >= 0.20    |
+| Association rules    | Rules with confidence >= 0.50        |
+| Output               | Support, confidence and lift         |
++----------------------+--------------------------------------+
+
+LIBRARIES
+pandas: reads CSV; mlxtend TransactionEncoder: encodes transactions; mlxtend apriori: mines itemsets; association_rules: creates rules.
+
+HOW TO RUN
+python -m pip install pandas mlxtend
+python code.py
+
+RESULT
+Frequent itemsets and association rules are generated from the supplied Milk, Bread, Butter and Eggs transactions.
+
+VIVA
+1. What is Apriori?
+2. Define support, confidence and lift.
+3. What is the Apriori principle?
+4. What are antecedent and consequent?

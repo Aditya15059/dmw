@@ -1,26 +1,19 @@
-# Data Mining & Warehousing – Practical Experiments
+# DMW Practical Experiments
 
-This repository contains only the experiments requested from the DMW lab manual: **3, 4, 6 and 7**.
+Only the experiments requested from the supplied practical manual are included: Labs 03, 04, 06 and 07.
 
-## Folder structure
+| Lab | Experiment | Contents |
+|---|---|---|
+| 03 | Apriori – Milk, Bread, Butter and Eggs transactions | code.py, theory.txt, transactions.csv |
+| 04 | Apriori – Mobile accessories transactions | code.py, theory.txt, transactions.csv |
+| 06 | K-Means – Mall Customer Segmentation | code.py, theory.txt, Mall_Customers.csv |
+| 07 | Classification evaluation – Confusion Matrix and ROC Curve, Breast Cancer Wisconsin dataset | code.py, theory.txt |
 
-- `Lab-03-Data-Preprocessing/` – theory, Python program and input CSV
-- `Lab-04-Apriori-Association-Rules/` – theory, Python program and transaction CSV
-- `Lab-06-KMeans-Clustering/` – theory and Python program (sample data is generated reproducibly by scikit-learn)
-- `Lab-07-Confusion-Matrix-ROC/` – theory and Python program (dataset is loaded from scikit-learn)
-
-## Setup
-
-Use Python 3. Install dependencies:
-
+Install dependencies:
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn mlxtend
+python -m pip install pandas mlxtend scikit-learn matplotlib
 ```
 
-Run each program from its own folder so relative CSV paths work:
+Run `python code.py` from the relevant experiment folder.
 
-```bash
-python code.py
-```
-
-Labs 6 and 7 use reproducible / built-in datasets, so separate CSV files are not required. Labs 3 and 4 read the included CSV files.
+Lab 06 CSV is a 30-row practice subset, not the complete Kaggle/UCI dataset. Lab 07 uses scikit-learn's built-in Breast Cancer Wisconsin Diagnostic dataset, so no separate CSV is required.

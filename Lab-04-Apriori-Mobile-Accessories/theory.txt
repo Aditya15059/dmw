@@ -1,0 +1,73 @@
+LAB 04
+NAME: Apply the Apriori Algorithm to Find Association Rules in Transaction Data
+
+AIM
+To apply Apriori to the mobile accessories transactions supplied in the practical manual and discover frequent itemsets and association rules.
+
+DATASET (10 TRANSACTIONS)
++----------------+--------------------------------------+
+| Transaction ID | Items Purchased                      |
++----------------+--------------------------------------+
+| T1             | Mobile, Cover, Screen_Guard          |
+| T2             | Mobile, Earphones                    |
+| T3             | Mobile, Cover, Charger               |
+| T4             | Cover, Screen_Guard, Charger         |
+| T5             | Mobile, Cover, Earphones             |
+| T6             | Mobile, Charger, Screen_Guard        |
+| T7             | Mobile, Cover, Charger               |
+| T8             | Earphones, Screen_Guard              |
+| T9             | Mobile, Cover, Screen_Guard          |
+| T10            | Mobile, Earphones, Charger           |
++----------------+--------------------------------------+
+
+CSV COLUMNS
+Transaction_ID: unique transaction identifier.
+Items Purchased: comma-separated list of products bought together.
+Mobile: phone; Cover: protective case; Screen_Guard: screen protector; Charger: charger; Earphones: earphones.
+
+THEORY
+Apriori is used in Market Basket Analysis to identify products frequently purchased together. It uses the property that every non-empty subset of a frequent itemset must also be frequent.
+
+DEFINITIONS AND FORMULAS
+1. Itemset: one or more products considered together.
+2. Support(X) = count of transactions containing X / total transactions.
+3. Confidence(X -> Y) = Support(X union Y) / Support(X).
+4. Lift(X -> Y) = Confidence(X -> Y) / Support(Y).
+5. Antecedent: product or group of products on the left side of a rule.
+6. Consequent: product or group of products on the right side.
+Lift > 1 indicates positive association; lift = 1 indicates independence; lift < 1 indicates negative association.
+
+ALGORITHM
+1. Load transactions.csv using pandas.
+2. Split the Items Purchased column into transaction lists.
+3. Apply TransactionEncoder to create one-hot Boolean columns.
+4. Run Apriori with minimum support 0.20.
+5. Generate rules with minimum confidence 0.50.
+6. Display antecedents, consequents, support, confidence and lift.
+
+OUTPUT TABLE
++-------------+------------------------------------------------+
+| Field       | Meaning                                        |
++-------------+------------------------------------------------+
+| antecedents | Product(s) on the left side of a rule          |
+| consequents | Product(s) associated with the antecedent      |
+| support     | Fraction of transactions containing both sides|
+| confidence  | Probability of consequent given antecedent     |
+| lift        | Strength of association relative to chance     |
++-------------+------------------------------------------------+
+
+LIBRARIES
+pandas, mlxtend.preprocessing.TransactionEncoder, mlxtend.frequent_patterns.apriori and association_rules.
+
+HOW TO RUN
+python -m pip install pandas mlxtend
+python code.py
+
+RESULT
+Frequent mobile accessory combinations and their association rules are generated from the given transactions.
+
+VIVA
+1. What is market basket analysis?
+2. State the Apriori principle.
+3. Difference between support and confidence?
+4. What does lift greater than one mean?

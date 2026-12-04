@@ -1,0 +1,77 @@
+LAB 07
+NAME: Compare Classification Accuracy Using a Confusion Matrix and ROC Curve
+
+AIM
+To compare classification accuracy using a confusion matrix and ROC curve on the Breast Cancer Wisconsin dataset.
+
+DATASET
+The manual specifies the Breast Cancer Wisconsin dataset, available on UCI/Kaggle. This program uses the Breast Cancer Wisconsin Diagnostic dataset included in scikit-learn through load_breast_cancer(), so a separate CSV file is not required. It contains numeric measurements computed from digitized images of fine needle aspirates and two target classes: malignant and benign.
+
+THEORY
+Classification is supervised learning in which a model learns from labelled examples and predicts a class for unseen records. This experiment trains Logistic Regression and Decision Tree classifiers and compares their performance.
+
+IMPORTANT DEFINITIONS
+1. True Positive (TP): positive sample correctly predicted positive.
+2. True Negative (TN): negative sample correctly predicted negative.
+3. False Positive (FP): negative sample incorrectly predicted positive.
+4. False Negative (FN): positive sample incorrectly predicted negative.
+5. Accuracy: fraction of predictions that are correct.
+   Accuracy = (TP + TN) / (TP + TN + FP + FN)
+6. Confusion Matrix: table comparing actual and predicted classes.
+7. ROC: Receiver Operating Characteristic curve; plots True Positive Rate against False Positive Rate at different thresholds.
+8. AUC: Area Under the ROC Curve; closer to 1 generally indicates better class separation.
+
+CONFUSION MATRIX FORMAT
++-------------------+----------------------+----------------------+
+|                   | Predicted Positive   | Predicted Negative   |
++-------------------+----------------------+----------------------+
+| Actual Positive   | TP                   | FN                   |
+| Actual Negative   | FP                   | TN                   |
++-------------------+----------------------+----------------------+
+
+FORMULAS
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+True Positive Rate = TP / (TP + FN)
+False Positive Rate = FP / (FP + TN)
+
+PROGRAM WORKING
+1. Load Breast Cancer Wisconsin data using load_breast_cancer().
+2. Separate features X and target y.
+3. Split data into 80% training and 20% testing records.
+4. Train Logistic Regression and Decision Tree models.
+5. Predict labels and class probabilities.
+6. Calculate accuracy and confusion matrix.
+7. Calculate ROC points and AUC.
+8. Display each confusion matrix and a combined ROC curve.
+
+OUTPUT TABLE
++------------------+---------------------------------------------+
+| Output           | Meaning                                     |
++------------------+---------------------------------------------+
+| Accuracy         | Overall fraction of correct predictions    |
+| Confusion matrix | Counts of TP, TN, FP and FN                 |
+| ROC curve        | Trade-off between true and false positives  |
+| AUC              | Overall class-separation measure            |
++------------------+---------------------------------------------+
+
+LIBRARIES
+scikit-learn: dataset, train/test split, classifiers and metrics.
+matplotlib: confusion-matrix and ROC visualizations.
+
+HOW TO RUN
+python -m pip install scikit-learn matplotlib
+python code.py
+
+RESULT
+The two classifiers are evaluated and compared using accuracy, confusion matrices, ROC curves and AUC values.
+
+NOTE
+The practical manual specifies the dataset and evaluation methods but does not mandate particular classifiers. Logistic Regression and Decision Tree are used as example models to make a comparison.
+
+VIVA
+1. What is classification?
+2. Define TP, TN, FP and FN.
+3. What is a confusion matrix?
+4. What is accuracy?
+5. What does ROC stand for?
+6. What does AUC close to 1 indicate?
